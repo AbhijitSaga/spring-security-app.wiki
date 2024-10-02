@@ -93,5 +93,6 @@ Since the authentication state is held in the JWT, the application is stateless,
 
 ![image](https://github.com/user-attachments/assets/46aa7fe9-3605-42bc-952b-b7012eead514)
 
+
       
 
