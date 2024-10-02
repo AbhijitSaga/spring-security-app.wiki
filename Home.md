@@ -22,5 +22,11 @@
 3.1. ### OncePerRequestFilter-> OncePerRequestFilter is a Spring filter that ensures a specific filter is executed only once for a single request, even if the request is f orwarded to multiple servlets. This is particularly useful in scenarios like Spring Security, where actions such as authentication should only occur once per request. By extending OncePerRequestFilter, developers can avoid redundant processing and enhance application efficiency, ensuring that critical operations are performed without repetition. 
 This ensures that even if the request is forwarded or dispatched multiple times (within the same request thread), the filter will only be executed once.
 
+###  Implementing OncePerRequestFilter
+Let’s look at a detailed implementation of a custom filter using OncePerRequestFilter. This filter validates a JWT token in a Spring Security-based application.
+* doFilterInternal(): This method contains the core logic for validating a JWT token. It checks if the token is valid and sets the authentication in the 
+   SecurityContextHolder.
+* JWT Extraction: The token is extracted from the Authorization header of the request.
+* Authentication: If the token is valid, a UsernamePasswordAuthenticationToken is created and stored in the SecurityContext.
 
 
