@@ -31,7 +31,64 @@ Let’s look at a detailed implementation of a custom filter using OncePerReques
 ![image](https://github.com/user-attachments/assets/22071146-108c-449c-aaff-5e964c2de7d4)
 
 
-###  Authentication Object Creation - When the request is intercepted by the appropriate AuthenticationFilter it retrieves the username and password from the request and creates the Authentication Object. If the extracted credentials are username and password, then UsernamePasswordAuthenticationToken is created.
+4. In Spring Security, an Authentication Filter (e.g., UsernamePasswordAuthenticationFilter for form-based login) intercepts the login request.
+This filter extracts the credentials (username and password) from the HTTP request and creates an Authentication Object (typically, a UsernamePasswordAuthenticationToken), which holds the credentials but is not yet authenticated.
+Passing the Authentication Object to the Authentication Manager:
 
+The filter passes the Authentication Object to the Authentication Manager (usually ProviderManager), which is responsible for delegating the authentication process to an appropriate Authentication Provider.
+The Authentication Manager doesn’t authenticate the user itself but selects the right Authentication Provider to handle the request.
+Authentication Provider Handles Validation:
 
+The Authentication Provider (e.g., DaoAuthenticationProvider for database-backed authentication) takes the Authentication Object and performs the actual user authentication.
+The Authentication Provider works with two key components:
+UserDetailsService: Loads the user-specific data. It retrieves user information (such as username, password, roles) from a data source (e.g., database).
+PasswordEncoder: Used to hash and compare passwords. It compares the hashed password from the database with the password entered by the user. Spring recommends using a secure hash function (e.g., BCrypt).
+Validating Credentials:
+
+The UserDetailsService fetches the user’s details (e.g., username and password) from the data source.
+The PasswordEncoder compares the stored hashed password with the entered password.
+If the credentials match, the Authentication Provider marks the Authentication Object as authenticated by setting authenticated = true and adding authorities (roles) to it.
+Returning Authentication Result to Authentication Manager:
+
+If authentication is successful, the Authentication Provider returns the authenticated Authentication Object back to the Authentication Manager, which in turn passes it back to the original Authentication Filter.
+Storing Authentication in Security Context:
+
+The Authentication Filter places the authenticated Authentication Object into the SecurityContext (part of SecurityContextHolder), which is essentially a container that holds the user’s authentication information for the duration of the session.
+This makes the user's authentication state available for subsequent requests.
+Generating JWT Token (for Stateless Authentication):
+
+If using JWT for stateless authentication, instead of creating a session (as with traditional session-based authentication), the server generates a JWT token after successful authentication.
+This JWT is typically signed (using an HMAC or RSA algorithm) and contains the user’s information (such as username, roles) as claims.
+The JWT is returned to the client, usually in the HTTP response body or headers (commonly in the Authorization header as Bearer <token>).
+Client Stores the JWT:
+
+The client stores the JWT (usually in local storage or cookies) and attaches it to subsequent requests to protected resources.
+JWT Token Validation (Subsequent Requests):
+
+For each subsequent request, the client sends the JWT in the Authorization header (Bearer token).
+Spring Security has a JWT Authentication Filter (custom filter or a subclass of OncePerRequestFilter) that intercepts the request, extracts the token, and validates it.
+If the token is valid, the filter creates an authenticated Authentication Object from the JWT claims and stores it in the SecurityContext.
+If the token is invalid (e.g., expired, tampered with), the request is denied.
+Accessing Protected Resources:
+
+If the JWT is valid, the user's authentication is restored from the token, and they can access protected resources based on their roles/authorities.
+Since the authentication state is held in the JWT, the application is stateless, meaning there is no need to manage sessions on the server side.
+
+###  Authentication Process for Credentials
+   1. The user submits their username and password in the login request (usually a POST request to /login).
+   2. Authentication Manager Decides the Provider: 
+      ->The Authentication Manager selects the appropriate Authentication Provider to handle the request.
+      -> Depending on the configuration, the request could be authenticated against a database, an LDAP server, or an OAuth provider, among other 
+          possibilities.
+   3. Authentication Provider Validates the Credentials:
+      -> The Authentication Provider performs the actual authentication. 
+       It uses two key components to validate the user’s identity:
+      * UserDetailsService: Retrieves the user’s details (like username, password, and roles) from the configured data source (e.g., a database).
+      *  PasswordEncoder: Compares the password entered by the user with the stored encoded password, typically using a hashing algorithm (e.g.bcrypt).
+      * If the credentials are correct, the Authentication Provider updates the authentication object with more information, like user roles and 
+         authorities. If the credentials are incorrect, an exception (e.g., BadCredentialsException) is thrown.
+   4. Storing in the Security Context:
+      * The Security Context stores the authenticated authentication object. This allows Spring Security to retain the user's authentication details 
+       across requests.
+      
 
