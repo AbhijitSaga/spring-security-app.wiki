@@ -31,7 +31,7 @@ Let’s look at a detailed implementation of a custom filter using OncePerReques
 ![image](https://github.com/user-attachments/assets/22071146-108c-449c-aaff-5e964c2de7d4)
 
 
-### Authentication Object Creation - When the request is intercepted by the appropriate AuthenticationFilter it retrieves the username and password from the request and creates the Authentication Object. If the extracted credentials are username and password, then UsernamePasswordAuthenticationToken is created.
+###  Authentication Object Creation - When the request is intercepted by the appropriate AuthenticationFilter it retrieves the username and password from the request and creates the Authentication Object. If the extracted credentials are username and password, then UsernamePasswordAuthenticationToken is created.
 
 
 
