@@ -27,7 +27,7 @@ Let’s look at a detailed implementation of a custom filter using OncePerReques
 * doFilterInternal(): This method contains the core logic for validating a JWT token. It checks if the token is valid and sets the authentication in the 
    SecurityContextHolder.
 * JWT Extraction: The token is extracted from the Authorization header of the request.
-* Authentication: If the token is valid, a UsernamePasswordAuthenticationToken is created and stored in the SecurityContext.
+* Authentication: If the token is valid, a UsernamePasswordAuthenticationToken is created and stored in the SecurityContext which holds security-related information for the current session.
 ![image](https://github.com/user-attachments/assets/22071146-108c-449c-aaff-5e964c2de7d4)
 
 
