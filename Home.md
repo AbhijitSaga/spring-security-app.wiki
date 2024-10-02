@@ -2,8 +2,8 @@
 1. ## Authentication-> Authentication means your application needs to verify the user's identity, typically done through a username and password check to ensure they are who they claim to be.
 2. ## Authorization-> Authorization defines the permissions and access levels for that user within the application. 
 
-3.  ## Filter ->Whenever a request arrives at the application, it is first intercepted by a chain of filters called Filter Chain. Other than the filters 
-               provided by Spring Security, we can add our custom filters. The FilterChain after authentication, forwards the request to the 
+3.  ## Filter -> Whenever a request arrives at the application, it is first intercepted by a chain of filters called Filter Chain. Other than the 
+              filters  provided by Spring Security, we can add our custom filters. The FilterChain after authentication, forwards the request to the 
                 DisptacherServlet. 
      
 ### **Analyzing Spring’s FilterChain**
