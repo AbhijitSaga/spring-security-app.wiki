@@ -3,8 +3,8 @@
 2. ## Authorization-> Authorization defines the permissions and access levels for that user within the application. 
 
 3. ## Filter ->Whenever a request arrives at the application, it is first intercepted by a chain of filters called Filter Chain. Other than the filters 
-            provided by Spring Security, we can add our custom filters. The FilterChain after authentication, forwards the request to the 
-           DisptacherServlet. 
+               provided by Spring Security, we can add our custom filters. The FilterChain after authentication, forwards the request to the 
+                DisptacherServlet. 
      
 ### **Analyzing Spring’s FilterChain**
 (a) BasicAuthenticationFilter: Tries to find a Basic Auth HTTP Header on the request and if found, tries to authenticate the user with the header’s 
@@ -12,7 +12,7 @@
 
 (b) UsernamePasswordAuthenticationFilter: Tries to find a username/password request parameter/POST body and if found, tries to authenticate the user with those values.
 
-(c) DefaultLoginPageGeneratingFilter: Generates a login page for you, if you don’t explicitly disable that feature. THIS filter is why you get a default 
+(c) DefaultLoginPageGeneratingFilter: Generates a login page for you, if you don’t explicitly disable that feature. This filter is why you get a default 
                                        login page when enabling Spring Security.
 
 (d) DefaultLogoutPageGeneratingFilter: Generates a logout page for you, if you don’t explicitly disable that feature.
