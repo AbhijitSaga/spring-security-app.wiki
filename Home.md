@@ -19,10 +19,7 @@
 
 (e) FilterSecurityInterceptor: Does your authorization.
 
-3.1. ### OncePerRequestFilter->  OncePerRequestFilter is a special type of filter in Spring that makes sure a filter is only executed once during a single request.
-
-Normally, a filter can run multiple times if the request is forwarded between different parts of the app. However, when we extend OncePerRequestFilter, Spring ensures the filter runs just once for the whole request, even if it's forwarded multiple times. This is useful for things like security checks, where we only want to process authentication once per request.
-
+3.1. ### OncePerRequestFilter-> OncePerRequestFilter is a Spring filter that ensures a specific filter is executed only once for a single request, even if the request is f orwarded to multiple servlets. This is particularly useful in scenarios like Spring Security, where actions such as authentication should only occur once per request. By extending OncePerRequestFilter, developers can avoid redundant processing and enhance application efficiency, ensuring that critical operations are performed without repetition.
 
 
 
