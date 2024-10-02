@@ -90,5 +90,8 @@ Since the authentication state is held in the JWT, the application is stateless,
    4. Storing in the Security Context:
       * The Security Context stores the authenticated authentication object. This allows Spring Security to retain the user's authentication details 
        across requests.
+
+![image](https://github.com/user-attachments/assets/46aa7fe9-3605-42bc-952b-b7012eead514)
+
       
 
